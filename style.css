@@ -1,0 +1,252 @@
+:root {
+  --accent: #7c5cff;
+  --accent-2: #22d3ee;
+  --bg: #0f1020;
+  --card-bg: rgba(255, 255, 255, 0.06);
+  --text: #f5f6ff;
+  --muted: #aab0d4;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  font-family: "Poppins", "Gowun Dodum", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 20% 20%, rgba(124, 92, 255, 0.35), transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(34, 211, 238, 0.3), transparent 45%),
+    var(--bg);
+  overflow: hidden;
+}
+
+.card {
+  position: relative;
+  width: 360px;
+  max-width: 100%;
+  padding: 40px 32px 32px;
+  text-align: center;
+  background: var(--card-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 28px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+  animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  overflow: hidden;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(30px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.card-glow {
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  filter: blur(40px);
+  opacity: 0.25;
+  z-index: -1;
+}
+
+.avatar {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  margin: 0 auto 22px;
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.avatar svg {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  box-shadow: 0 12px 30px rgba(124, 92, 255, 0.45);
+}
+
+.eyes { animation: blink 5s infinite; transform-origin: center; }
+@keyframes blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+
+.glasses { animation: glint 6s ease-in-out infinite; }
+@keyframes glint {
+  0%, 100% { opacity: 0.9; }
+  50% { opacity: 1; }
+}
+
+.particles { animation: sparkle 3s ease-in-out infinite alternate; }
+@keyframes sparkle {
+  from { opacity: 0.45; }
+  to { opacity: 0.85; }
+}
+
+.status-dot {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 18px;
+  height: 18px;
+  background: #34d399;
+  border: 3px solid var(--bg);
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6); }
+  70% { box-shadow: 0 0 0 12px rgba(52, 211, 153, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+}
+
+.name {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.role {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: transparent;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.tagline {
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+  font-family: "Gowun Dodum", sans-serif;
+}
+
+.divider {
+  height: 1px;
+  margin: 22px 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+}
+
+.contacts {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contacts a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  text-decoration: none;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.contacts a:hover {
+  transform: translateY(-2px);
+  background: rgba(124, 92, 255, 0.18);
+  border-color: rgba(124, 92, 255, 0.5);
+}
+
+.contacts .ico { font-size: 18px; flex-shrink: 0; }
+.contacts .txt { font-size: 14px; font-weight: 500; }
+
+.contacts a.linkedin:hover {
+  background: rgba(10, 102, 194, 0.22);
+  border-color: rgba(10, 102, 194, 0.55);
+}
+
+.linkedin-ico {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  color: #0a66c2;
+}
+
+.contacts a.youtube:hover {
+  background: rgba(255, 0, 0, 0.18);
+  border-color: rgba(255, 0, 0, 0.45);
+}
+
+.youtube-ico {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  color: #ff0000;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.btn {
+  flex: 1;
+  padding: 13px 0;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:active { transform: scale(0.96); }
+
+.btn.primary {
+  border: none;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 8px 22px rgba(124, 92, 255, 0.45);
+}
+
+.btn.ghost {
+  color: var(--text);
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.btn.ghost:hover { background: rgba(255, 255, 255, 0.08); }
+
+.toast {
+  height: 18px;
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--accent-2);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.toast.show { opacity: 1; }
+
+@media (max-width: 400px) {
+  .card { padding: 32px 22px 26px; }
+}
